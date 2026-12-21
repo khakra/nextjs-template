@@ -78,7 +78,7 @@ export default async function AdminPage({
     <div className="flex flex-col gap-4 p-4 md:gap-6 md:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-semibold text-xl">Users</h2>
+          <h2 className="text-xl font-semibold">Users</h2>
           <p className="text-muted-foreground text-sm">
             {total} {total === 1 ? "user" : "users"}
             {q ? ` matching “${q}”` : ""}

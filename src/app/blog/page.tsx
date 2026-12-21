@@ -12,10 +12,10 @@ export default function Page() {
   return (
     <div className="mt-16 px-6 lg:px-8">
       <div className="mx-auto mb-10 max-w-3xl text-center">
-        <h1 className="font-semibold text-4xl tracking-tight">
+        <h1 className="text-4xl font-semibold tracking-tight">
           {process.env.NEXT_PUBLIC_PROJECT_NAME} Blog
         </h1>
-        <p className="mt-3 text-muted-foreground">
+        <p className="text-muted-foreground mt-3">
           {process.env.NEXT_PUBLIC_META_DESCRIPTION}
         </p>
       </div>

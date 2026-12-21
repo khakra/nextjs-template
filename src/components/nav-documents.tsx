@@ -1,7 +1,7 @@
 "use client";
 
+import type { Icon } from "@tabler/icons-react";
 import {
-  type Icon,
   IconDots,
   IconFolder,
   IconShare3,
@@ -51,7 +51,7 @@ export function NavDocuments({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <SidebarMenuAction
-                  className="rounded-sm data-[state=open]:bg-accent"
+                  className="data-[state=open]:bg-accent rounded-sm"
                   showOnHover
                 >
                   <IconDots />

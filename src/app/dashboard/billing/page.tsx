@@ -15,8 +15,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import type { Subscription } from "@/generated/prisma/client";
-import { type CreditBalance, getCredits } from "@/lib/credits";
-import { FREE_PLAN_CREDITS, PLANS, type Plan } from "@/lib/plans";
+import type { CreditBalance } from "@/lib/credits";
+import { getCredits } from "@/lib/credits";
+import type { Plan } from "@/lib/plans";
+import { FREE_PLAN_CREDITS, PLANS } from "@/lib/plans";
 import prisma from "@/lib/prisma";
 import { requireSession } from "@/lib/session";
 
@@ -51,7 +53,7 @@ export default async function BillingPage() {
   return (
     <div className="flex flex-col gap-4 p-4 md:gap-6 md:p-6">
       <div>
-        <h2 className="font-semibold text-xl">Billing</h2>
+        <h2 className="text-xl font-semibold">Billing</h2>
         <p className="text-muted-foreground text-sm">
           Your plan, credits and payment details.
         </p>
@@ -107,9 +109,9 @@ function PlanCard({
       </CardHeader>
       <CardContent>
         {plan && (
-          <p className="font-semibold text-3xl">
+          <p className="text-3xl font-semibold">
             {plan.priceMonthly}
-            <span className="font-normal text-base text-muted-foreground">
+            <span className="text-muted-foreground text-base font-normal">
               {" "}
               / month
             </span>
@@ -161,9 +163,9 @@ function CreditsCard({
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <p className="font-semibold text-3xl tabular-nums">
+        <p className="text-3xl font-semibold tabular-nums">
           {remaining}
-          <span className="font-normal text-base text-muted-foreground">
+          <span className="text-muted-foreground text-base font-normal">
             {" "}
             of {credits} left
           </span>
@@ -173,11 +175,11 @@ function CreditsCard({
           aria-valuemax={credits}
           aria-valuemin={0}
           aria-valuenow={usage}
-          className="h-2 overflow-hidden rounded-full bg-muted"
+          className="bg-muted h-2 overflow-hidden rounded-full"
           role="progressbar"
         >
           <div
-            className="h-full rounded-full bg-primary transition-all"
+            className="bg-primary h-full rounded-full transition-all"
             style={{ width: `${usedPercent}%` }}
           />
         </div>
@@ -198,7 +200,7 @@ function PlanPicker({
 }) {
   return (
     <section className="flex flex-col gap-4">
-      <h3 className="font-semibold text-lg">
+      <h3 className="text-lg font-semibold">
         {subscription ? "Change plan" : "Choose a plan"}
       </h3>
       <div className="grid gap-4 md:grid-cols-3">

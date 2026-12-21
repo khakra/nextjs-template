@@ -24,12 +24,12 @@ export default function DocsPage() {
 
   return (
     <div className="max-w-4xl">
-      <nav className="mb-6 text-neutral-600 text-sm dark:text-neutral-400">
+      <nav className="mb-6 text-sm text-neutral-600 dark:text-neutral-400">
         <span className="text-neutral-900 dark:text-neutral-100">Docs</span>
       </nav>
 
       <div className="mb-10">
-        <h1 className="font-bold text-4xl text-neutral-950 tracking-tight dark:text-neutral-50">
+        <h1 className="text-4xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
           {process.env.NEXT_PUBLIC_PROJECT_NAME} documentation
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-neutral-600 dark:text-neutral-400">
@@ -44,13 +44,13 @@ export default function DocsPage() {
             href={`/docs/${item.slug}`}
             key={item.slug}
           >
-            <h2 className="font-semibold text-neutral-950 text-xl dark:text-neutral-50">
+            <h2 className="text-xl font-semibold text-neutral-950 dark:text-neutral-50">
               {item.title}
             </h2>
-            <p className="mt-2 text-neutral-600 text-sm dark:text-neutral-400">
+            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
               {pageDescriptions[item.slug]}
             </p>
-            <div className="mt-5 font-medium text-neutral-900 text-sm dark:text-neutral-100">
+            <div className="mt-5 text-sm font-medium text-neutral-900 dark:text-neutral-100">
               Open page{" "}
               <span className="inline-block transition-transform group-hover:translate-x-0.5">
                 -&gt;
@@ -64,7 +64,7 @@ export default function DocsPage() {
             className="rounded-lg border border-neutral-200 p-5 dark:border-neutral-800"
             key={section.title}
           >
-            <h2 className="font-semibold text-neutral-950 text-xl dark:text-neutral-50">
+            <h2 className="text-xl font-semibold text-neutral-950 dark:text-neutral-50">
               <Link
                 className="hover:text-neutral-700 dark:hover:text-neutral-300"
                 href="/docs/guides"
@@ -72,7 +72,7 @@ export default function DocsPage() {
                 {section.title}
               </Link>
             </h2>
-            <p className="mt-2 text-neutral-600 text-sm dark:text-neutral-400">
+            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
               {section.title ? sectionDescriptions[section.title] : null}
             </p>
             <ul className="mt-5 space-y-2">

@@ -13,7 +13,7 @@ import { CustomMDX } from "@/components/mdx";
 // Unknown slugs 404 statically instead of triggering dynamic rendering
 export const dynamicParams = false;
 
-const WHITESPACE_REGEX = /\s+/;
+const WHITESPACE_REGEX = /\s+/u;
 
 function toAbsoluteImageUrl(url: string) {
   return url.startsWith("http://") || url.startsWith("https://")
@@ -169,7 +169,7 @@ export default async function Blog({
       />
       <nav
         aria-label="Breadcrumb"
-        className="mb-8 text-muted-foreground text-sm"
+        className="text-muted-foreground mb-8 text-sm"
       >
         <ol className="flex flex-wrap items-center gap-2">
           <li>
@@ -189,7 +189,7 @@ export default async function Blog({
           </li>
         </ol>
       </nav>
-      <h1 className="title font-semibold text-4xl tracking-tighter">
+      <h1 className="title text-4xl font-semibold tracking-tighter">
         {post.metadata.title}
       </h1>
       <div className="mt-2 mb-8 flex items-center justify-between text-sm">
@@ -198,7 +198,7 @@ export default async function Blog({
       {post.metadata.image ? (
         <Image
           alt={post.metadata.image.alt || post.metadata.title}
-          className="mb-10 max-h-[28rem] w-full max-w-4xl rounded-lg border border-border object-cover"
+          className="border-border mb-10 max-h-[28rem] w-full max-w-4xl rounded-lg border object-cover"
           height={900}
           // LCP element on any post with a hero image — don't lazy-load it.
           priority
@@ -216,7 +216,7 @@ export default async function Blog({
           className="mt-16 max-w-4xl border-t pt-10"
         >
           <h2
-            className="font-semibold text-2xl tracking-tight"
+            className="text-2xl font-semibold tracking-tight"
             id="related-posts"
           >
             Related posts
@@ -224,14 +224,14 @@ export default async function Blog({
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {relatedPosts.map((relatedPost) => (
               <Link
-                className="rounded-lg border border-border p-4 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900"
+                className="border-border rounded-lg border p-4 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900"
                 href={`/blog/${relatedPost.slug}`}
                 key={relatedPost.slug}
               >
-                <p className="font-medium text-sm leading-6">
+                <p className="text-sm leading-6 font-medium">
                   {relatedPost.metadata.title}
                 </p>
-                <p className="mt-2 line-clamp-3 text-muted-foreground text-sm">
+                <p className="text-muted-foreground mt-2 line-clamp-3 text-sm">
                   {relatedPost.metadata.description}
                 </p>
               </Link>

@@ -1,6 +1,6 @@
 ---
-title: 'Writing Content'
-description: 'Add blog posts, docs pages, and guides with MDX and frontmatter.'
+title: "Writing Content"
+description: "Add blog posts, docs pages, and guides with MDX and frontmatter."
 ---
 
 # Writing Content
@@ -15,9 +15,9 @@ Required fields: `title`, `description`, `publishedAt`. Optional: `updatedAt`, `
 
 ```yaml
 ---
-title: 'My Post'
-description: 'One-sentence summary used in cards, meta tags, and RSS.'
-publishedAt: '2026-01-15'
+title: "My Post"
+description: "One-sentence summary used in cards, meta tags, and RSS."
+publishedAt: "2026-01-15"
 tags:
   - engineering
   - tutorial

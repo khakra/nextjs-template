@@ -5,7 +5,7 @@ import { AuthSkeleton } from "@/components/auth-skeleton";
 // previous page until it lands.
 export default function Loading() {
   return (
-    <div className="flex h-dvh w-screen items-start justify-center bg-background pt-12 md:items-center md:pt-0">
+    <div className="bg-background flex h-dvh w-screen items-start justify-center pt-12 md:items-center md:pt-0">
       <AuthSkeleton />
     </div>
   );

@@ -15,11 +15,11 @@ export const metadata = {
 export default function PrivacyPolicy() {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
-      <h1 className="mb-4 font-bold text-4xl">
+      <h1 className="mb-4 text-4xl font-bold">
         {projectName} - Privacy Policy
       </h1>
 
-      <p className="mb-6 text-muted-foreground">Effective Date: [DATE]</p>
+      <p className="text-muted-foreground mb-6">Effective Date: [DATE]</p>
 
       <p className="mb-6">
         This Privacy Policy describes how {projectName} (&quot;we&quot;,
@@ -33,7 +33,7 @@ export default function PrivacyPolicy() {
         .
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">
         Information We Collect
       </h2>
 
@@ -57,7 +57,7 @@ export default function PrivacyPolicy() {
         browser information, to operate and improve the Service.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">
         How We Use Information
       </h2>
 
@@ -69,7 +69,7 @@ export default function PrivacyPolicy() {
         personal information.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Cookies</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Cookies</h2>
 
       <p className="mb-6">
         We use cookies that are necessary for the Service to function, such as
@@ -79,7 +79,7 @@ export default function PrivacyPolicy() {
         cookies you add, and any consent mechanism you use.]
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Third-Party Services</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Third-Party Services</h2>
 
       <p className="mb-6">
         We share information with service providers that help us operate the
@@ -89,7 +89,7 @@ export default function PrivacyPolicy() {
         own privacy obligations. [List the providers you actually use.]
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Data Retention</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Data Retention</h2>
 
       <p className="mb-6">
         We retain your information for as long as your account is active or as
@@ -98,7 +98,7 @@ export default function PrivacyPolicy() {
         account and associated data at any time.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Your Rights</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Your Rights</h2>
 
       <p className="mb-6">
         Depending on where you live, you may have rights to access, correct,
@@ -107,7 +107,7 @@ export default function PrivacyPolicy() {
         EMAIL]. We will respond within the timeframe required by applicable law.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Security</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Security</h2>
 
       <p className="mb-6">
         We take reasonable technical and organizational measures to protect your
@@ -115,7 +115,7 @@ export default function PrivacyPolicy() {
         secure, and we cannot guarantee absolute security.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">
         Children&apos;s Privacy
       </h2>
 
@@ -125,7 +125,7 @@ export default function PrivacyPolicy() {
         personal information from children.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">
         Changes to This Policy
       </h2>
 
@@ -135,7 +135,7 @@ export default function PrivacyPolicy() {
         on this page with a new effective date.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Contact</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Contact</h2>
 
       <p className="mb-6">
         Questions about this policy? Contact us at [CONTACT EMAIL].

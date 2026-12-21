@@ -18,7 +18,7 @@ export default function GuidesPage() {
 
   return (
     <div className="max-w-4xl">
-      <nav className="mb-6 flex items-center gap-2 text-neutral-600 text-sm dark:text-neutral-400">
+      <nav className="mb-6 flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
         <Link
           className="hover:text-neutral-900 dark:hover:text-neutral-100"
           href="/docs"
@@ -30,7 +30,7 @@ export default function GuidesPage() {
       </nav>
 
       <div className="mb-10">
-        <h1 className="font-bold text-4xl text-neutral-950 tracking-tight dark:text-neutral-50">
+        <h1 className="text-4xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
           Guides
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-neutral-600 dark:text-neutral-400">
@@ -45,13 +45,13 @@ export default function GuidesPage() {
             href={`/docs/${guide.slug}`}
             key={guide.slug}
           >
-            <h2 className="font-semibold text-neutral-950 text-xl dark:text-neutral-50">
+            <h2 className="text-xl font-semibold text-neutral-950 dark:text-neutral-50">
               {guide.title}
             </h2>
-            <p className="mt-2 text-neutral-600 text-sm dark:text-neutral-400">
+            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
               {guideDescriptions[guide.slug]}
             </p>
-            <div className="mt-5 font-medium text-neutral-900 text-sm dark:text-neutral-100">
+            <div className="mt-5 text-sm font-medium text-neutral-900 dark:text-neutral-100">
               Read guide{" "}
               <span className="inline-block transition-transform group-hover:translate-x-0.5">
                 -&gt;

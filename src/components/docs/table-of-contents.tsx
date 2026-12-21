@@ -35,7 +35,7 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
 
   return (
     <nav className="space-y-2">
-      <p className="font-semibold text-neutral-900 text-sm dark:text-neutral-100">
+      <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
         On this page
       </p>
       <ul className="space-y-2 text-sm">

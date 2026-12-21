@@ -1,6 +1,6 @@
 ---
-title: 'Quick Start'
-description: 'Get your first setup moving with the shortest path.'
+title: "Quick Start"
+description: "Get your first setup moving with the shortest path."
 ---
 
 # Quick Start

@@ -28,7 +28,7 @@ export default async function DashboardLayout({
       <AppSidebar user={session.user} variant="inset" />
       <SidebarInset>
         {session.session.impersonatedBy && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-xl bg-amber-100 px-4 py-2 text-amber-950 text-sm lg:px-6 dark:bg-amber-950 dark:text-amber-100">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-xl bg-amber-100 px-4 py-2 text-sm text-amber-950 lg:px-6 dark:bg-amber-950 dark:text-amber-100">
             <span>
               Impersonating <strong>{session.user.email}</strong>. This session
               ends after an hour.

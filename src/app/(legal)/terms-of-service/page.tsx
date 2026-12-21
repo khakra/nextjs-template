@@ -15,11 +15,11 @@ export const metadata = {
 export default function TermsOfService() {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
-      <h1 className="mb-4 font-bold text-4xl">
+      <h1 className="mb-4 text-4xl font-bold">
         {projectName} - Terms of Service
       </h1>
 
-      <p className="mb-6 text-muted-foreground">Effective Date: [DATE]</p>
+      <p className="text-muted-foreground mb-6">Effective Date: [DATE]</p>
 
       <p className="mb-6">
         Welcome to {projectName}. These Terms of Service (&quot;Terms&quot;)
@@ -37,7 +37,7 @@ export default function TermsOfService() {
         .
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Service Description</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Service Description</h2>
 
       <p className="mb-6">
         [Describe what your service does, what is included, and any important
@@ -45,7 +45,7 @@ export default function TermsOfService() {
         use.]
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Eligibility</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Eligibility</h2>
 
       <p className="mb-6">
         You must be at least 18 years old, or the age of legal majority in your
@@ -53,7 +53,7 @@ export default function TermsOfService() {
         all laws and regulations that apply to your use of the Service.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Your Account</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Your Account</h2>
 
       <p className="mb-6">
         You are responsible for maintaining the confidentiality of your account
@@ -62,7 +62,7 @@ export default function TermsOfService() {
         suspend or terminate accounts that violate these Terms.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">
         Subscriptions and Billing
       </h2>
 
@@ -74,7 +74,7 @@ export default function TermsOfService() {
         period. We may change pricing with reasonable advance notice.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Acceptable Use</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Acceptable Use</h2>
 
       <p className="mb-6">
         You agree not to misuse the Service. Among other things, you may not:
@@ -84,7 +84,7 @@ export default function TermsOfService() {
         or resell or redistribute the Service without our permission.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Your Content</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Your Content</h2>
 
       <p className="mb-6">
         You retain ownership of content you submit to the Service. You grant us
@@ -93,7 +93,7 @@ export default function TermsOfService() {
         represent that you have all rights necessary to use it with the Service.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">
         Intellectual Property
       </h2>
 
@@ -103,7 +103,7 @@ export default function TermsOfService() {
         These Terms do not grant you any rights to our trademarks or branding.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Termination</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Termination</h2>
 
       <p className="mb-6">
         You may stop using the Service at any time. We may suspend or terminate
@@ -114,7 +114,7 @@ export default function TermsOfService() {
         survive.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Disclaimers</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Disclaimers</h2>
 
       <p className="mb-6">
         The Service is provided &quot;as is&quot; and &quot;as available&quot;
@@ -124,7 +124,7 @@ export default function TermsOfService() {
         uninterrupted, secure, or error-free.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">
         Limitation of Liability
       </h2>
 
@@ -137,7 +137,7 @@ export default function TermsOfService() {
         you paid us in the twelve months before the claim arose.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">
         Changes to These Terms
       </h2>
 
@@ -148,7 +148,7 @@ export default function TermsOfService() {
         after changes take effect constitutes acceptance of the updated Terms.
       </p>
 
-      <h2 className="mt-8 mb-3 font-semibold text-2xl">Contact</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-semibold">Contact</h2>
 
       <p className="mb-6">
         Questions about these Terms? Contact us at [CONTACT EMAIL].

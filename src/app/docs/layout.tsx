@@ -16,7 +16,7 @@ export default function DocsLayout({
           <DocsMobileNav />
 
           {/* Desktop sidebar */}
-          <aside className="sticky top-20 hidden h-[calc(100vh-80px)] w-64 flex-shrink-0 overflow-y-auto border-neutral-200 border-r py-8 pr-6 lg:block dark:border-neutral-800">
+          <aside className="sticky top-20 hidden h-[calc(100vh-80px)] w-64 flex-shrink-0 overflow-y-auto border-r border-neutral-200 py-8 pr-6 lg:block dark:border-neutral-800">
             <DocsSidebar />
           </aside>
 

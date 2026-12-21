@@ -178,7 +178,7 @@ export function AppSidebar({
             >
               <Link href="/">
                 <IconInnerShadowTop className="size-5!" />
-                <span className="font-semibold text-base">Acme Inc.</span>
+                <span className="text-base font-semibold">Acme Inc.</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

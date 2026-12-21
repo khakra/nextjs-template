@@ -9,16 +9,13 @@ import { EmailAuthForm } from "@/components/email-auth-form";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { authClient } from "@/lib/auth-client";
-import {
-  getPreferences,
-  type LastAuthMethod,
-  setPreference,
-} from "@/lib/preferences";
+import type { LastAuthMethod } from "@/lib/preferences";
+import { getPreferences, setPreference } from "@/lib/preferences";
 
 function LastUsedBadge() {
   return (
     <Badge
-      className="absolute -top-2 -right-2 rounded-full bg-background text-[0.65rem] uppercase leading-none shadow-sm"
+      className="bg-background absolute -top-2 -right-2 rounded-full text-[0.65rem] leading-none uppercase shadow-sm"
       variant="outline"
     >
       Last used
@@ -55,7 +52,7 @@ export function SocialOrEmailAuth({ pageType }: SocialOrEmailAuthProps) {
   };
 
   const termsAgreement = (
-    <div className="flex items-start gap-3 rounded-md border border-border bg-background/80 p-3 text-left shadow-sm">
+    <div className="border-border bg-background/80 flex items-start gap-3 rounded-md border p-3 text-left shadow-sm">
       <Checkbox
         aria-label="Agree to the Terms of Service and Privacy Policy"
         checked={acceptedTerms}
@@ -71,7 +68,7 @@ export function SocialOrEmailAuth({ pageType }: SocialOrEmailAuthProps) {
       >
         I agree to the{" "}
         <Link
-          className="font-medium underline hover:text-foreground"
+          className="hover:text-foreground font-medium underline"
           href="/terms-of-service"
           target="_blank"
         >
@@ -79,7 +76,7 @@ export function SocialOrEmailAuth({ pageType }: SocialOrEmailAuthProps) {
         </Link>{" "}
         and acknowledge the{" "}
         <Link
-          className="font-medium underline hover:text-foreground"
+          className="hover:text-foreground font-medium underline"
           href="/privacy-policy"
           target="_blank"
         >
@@ -94,7 +91,7 @@ export function SocialOrEmailAuth({ pageType }: SocialOrEmailAuthProps) {
     <div className="flex w-full max-w-md flex-col gap-4 overflow-hidden rounded-2xl">
       {!showEmailForm && (
         <div className="flex flex-col items-center justify-center gap-2 px-4 text-center sm:px-16">
-          <h3 className="font-semibold text-xl">
+          <h3 className="text-xl font-semibold">
             {isRegister ? "Sign Up" : "Sign In"}
           </h3>
           <p className="text-muted-foreground text-sm">
@@ -127,7 +124,7 @@ export function SocialOrEmailAuth({ pageType }: SocialOrEmailAuthProps) {
             aria-label={
               isRegister ? "Continue with Google" : "Sign in with Google"
             }
-            className="relative flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border bg-foreground px-4 py-2 font-medium text-background shadow-sm transition-colors"
+            className="bg-foreground text-background relative flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border px-4 py-2 font-medium shadow-sm transition-colors"
             onClick={async () => {
               if (!acceptedTerms) {
                 toast.error(
@@ -178,7 +175,7 @@ export function SocialOrEmailAuth({ pageType }: SocialOrEmailAuthProps) {
             {lastAuthMethod === "email" && <LastUsedBadge />}
           </button>
           <div>
-            <p className="mt-4 text-center text-muted-foreground text-sm">
+            <p className="text-muted-foreground mt-4 text-center text-sm">
               {isRegister ? (
                 <>
                   {"Already have an account? "}

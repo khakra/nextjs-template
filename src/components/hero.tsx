@@ -8,8 +8,8 @@ export default function Hero() {
         <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:flex lg:items-center lg:gap-x-10 lg:px-8 lg:py-40">
           <div className="mx-auto max-w-2xl lg:mx-0 lg:flex-auto">
             <div className="flex">
-              <div className="relative flex items-center gap-x-4 rounded-full bg-white px-4 py-1 text-gray-600 text-sm/6 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
-                <span className="font-semibold text-primary-foreground">
+              <div className="relative flex items-center gap-x-4 rounded-full bg-white px-4 py-1 text-sm/6 text-gray-600 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
+                <span className="text-primary-foreground font-semibold">
                   What&apos;s new
                 </span>
                 <span aria-hidden="true" className="h-4 w-px bg-gray-900/10" />
@@ -23,22 +23,22 @@ export default function Hero() {
                 </Link>
               </div>
             </div>
-            <h1 className="mt-10 text-pretty font-semibold text-5xl tracking-tight sm:text-7xl">
+            <h1 className="mt-10 text-5xl font-semibold tracking-tight text-pretty sm:text-7xl">
               A better way to ship your projects
             </h1>
-            <p className="mt-8 text-pretty font-medium text-lg text-muted-foreground sm:text-xl/8">
+            <p className="text-muted-foreground mt-8 text-lg font-medium text-pretty sm:text-xl/8">
               Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui
               lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat
               fugiat aliqua. Anim aute id magna aliqua ad ad non deserunt sunt.
             </p>
             <div className="mt-10 flex items-center gap-x-6">
               <Link
-                className="rounded-md bg-primary px-3.5 py-2.5 font-semibold text-primary-foreground text-sm shadow-xs hover:bg-primary/75 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+                className="bg-primary text-primary-foreground hover:bg-primary/75 focus-visible:outline-primary rounded-md px-3.5 py-2.5 text-sm font-semibold shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2"
                 href="/register"
               >
                 Get started
               </Link>
-              <Link className="font-semibold text-sm/6" href="/docs">
+              <Link className="text-sm/6 font-semibold" href="/docs">
                 Learn more <span aria-hidden="true">→</span>
               </Link>
             </div>

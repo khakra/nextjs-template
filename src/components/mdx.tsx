@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
+import type { MDXRemoteProps } from "next-mdx-remote/rsc";
+import { MDXRemote } from "next-mdx-remote/rsc";
 import React from "react";
 import remarkGfm from "remark-gfm";
 import { highlight } from "sugar-high";

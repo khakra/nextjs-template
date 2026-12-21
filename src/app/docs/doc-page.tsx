@@ -8,7 +8,7 @@ import { CustomMDX } from "@/components/mdx";
 import { extractHeadings } from "@/lib/mdx-utils";
 
 function sectionHref(title: string) {
-  return `/docs/${title.toLowerCase().replace(/\s+/g, "-")}`;
+  return `/docs/${title.toLowerCase().replace(/\s+/gu, "-")}`;
 }
 
 export function generateDocMetadata(slug: string): Metadata {
@@ -54,7 +54,7 @@ export function DocsContentPage({ slug }: { slug: string }) {
   return (
     <div className="flex gap-8">
       <div className="min-w-0 flex-1">
-        <nav className="mb-6 flex items-center gap-2 text-neutral-600 text-sm dark:text-neutral-400">
+        <nav className="mb-6 flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
           <a
             className="hover:text-neutral-900 dark:hover:text-neutral-100"
             href="/docs"
@@ -78,7 +78,7 @@ export function DocsContentPage({ slug }: { slug: string }) {
           </span>
         </nav>
 
-        <article className="prose prose-neutral dark:prose-invert max-w-none prose-headings:scroll-mt-20">
+        <article className="prose prose-neutral dark:prose-invert prose-headings:scroll-mt-20 max-w-none">
           <CustomMDX source={doc.content} />
         </article>
       </div>

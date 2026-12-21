@@ -16,11 +16,11 @@ export default function Pricing() {
     <div className="py-24 sm:py-32" id="pricing">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="mt-2 text-balance font-semibold text-5xl tracking-tight sm:text-6xl">
+          <p className="mt-2 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">
             Pricing that grows with you
           </p>
         </div>
-        <p className="mx-auto mt-6 max-w-2xl text-pretty text-center font-medium text-lg text-muted-foreground sm:text-xl/8">
+        <p className="text-muted-foreground mx-auto mt-6 max-w-2xl text-center text-lg font-medium text-pretty sm:text-xl/8">
           Choose an affordable plan that&rsquo;s packed with the best features
           for engaging your audience, creating customer loyalty, and driving
           sales.
@@ -38,27 +38,27 @@ export default function Pricing() {
             >
               <div>
                 <div className="flex items-center justify-between gap-x-4">
-                  <h3 className="font-semibold text-lg/8" id={tier.id}>
+                  <h3 className="text-lg/8 font-semibold" id={tier.id}>
                     {tier.displayName}
                   </h3>
                   {tier.mostPopular ? (
-                    <p className="rounded-full bg-primary px-2.5 py-1 font-semibold text-primary-foreground text-xs/5">
+                    <p className="bg-primary text-primary-foreground rounded-full px-2.5 py-1 text-xs/5 font-semibold">
                       Most popular
                     </p>
                   ) : null}
                 </div>
-                <p className="mt-4 text-muted-foreground text-sm/6">
+                <p className="text-muted-foreground mt-4 text-sm/6">
                   {tier.description}
                 </p>
                 <p className="mt-6 flex items-baseline gap-x-1">
-                  <span className="font-semibold text-4xl tracking-tight">
+                  <span className="text-4xl font-semibold tracking-tight">
                     {tier.priceMonthly}
                   </span>
-                  <span className="font-semibold text-muted-foreground text-sm/6">
+                  <span className="text-muted-foreground text-sm/6 font-semibold">
                     /month
                   </span>
                 </p>
-                <ul className="mt-8 space-y-3 text-muted-foreground text-sm/6">
+                <ul className="text-muted-foreground mt-8 space-y-3 text-sm/6">
                   {tier.features.map((feature) => (
                     <li className="flex gap-x-3" key={feature}>
                       <CheckIcon

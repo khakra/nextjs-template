@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { docsNavigation, type NavSection } from "@/app/docs/config";
+import type { NavSection } from "@/app/docs/config";
+import { docsNavigation } from "@/app/docs/config";
 import { cn } from "@/lib/utils";
 
 function NavSectionComponent({
@@ -37,7 +38,7 @@ function NavSectionComponent({
   return (
     <div className="mb-4">
       <Link
-        className="block py-2 font-semibold text-neutral-600 text-sm hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+        className="block py-2 text-sm font-semibold text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
         href={`/docs/${section.title.toLowerCase()}`}
       >
         {section.title}

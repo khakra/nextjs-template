@@ -16,10 +16,10 @@ export default function ErrorBoundary({
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
-      <h1 className="font-semibold text-3xl tracking-tight">
+      <h1 className="text-3xl font-semibold tracking-tight">
         Something went wrong
       </h1>
-      <p className="max-w-md text-muted-foreground">
+      <p className="text-muted-foreground max-w-md">
         An unexpected error occurred. You can try again, or head back to the
         homepage.
       </p>

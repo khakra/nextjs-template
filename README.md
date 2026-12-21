@@ -56,11 +56,11 @@ then copy the six-digit code out of your terminal. No AWS account needed.
 
 Each is inert until you configure it, so you can add them one at a time.
 
-| Integration | What to set | Notes |
-| --- | --- | --- |
-| **Stripe** | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID_STARTER` / `_PRO` / `_EXPERT` | Run `pnpm stripe:listen` to forward webhooks locally. The app refuses to start if the secret key is set without a webhook secret, because subscriptions would silently fail. |
-| **Google OAuth** | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | The Google button renders either way; it errors until these are set. |
-| **AWS SES** | `EMAIL_FROM`, `AWS_SES_*` | Only used when `NODE_ENV=production`. |
+| Integration         | What to set                                                                                                   | Notes                                                                                                                                                                                                                               |
+| ------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Stripe**          | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID_STARTER` / `_PRO` / `_EXPERT`                  | Run `pnpm stripe:listen` to forward webhooks locally. The app refuses to start if the secret key is set without a webhook secret, because subscriptions would silently fail.                                                        |
+| **Google OAuth**    | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`                                                                    | The Google button renders either way; it errors until these are set.                                                                                                                                                                |
+| **AWS SES**         | `EMAIL_FROM`, `AWS_SES_*`                                                                                     | Only used when `NODE_ENV=production`.                                                                                                                                                                                               |
 | **S3 / R2 storage** | `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_BUCKET`, optional `S3_PUBLIC_URL` | For R2, set `S3_ENDPOINT` to `https://<account-id>.r2.cloudflarestorage.com` and `S3_REGION` to `auto`. For AWS, leave the endpoint empty. Browser uploads need a CORS rule on the bucket that allows `PUT` from your app's origin. |
 
 Plans, prices and credit allowances are defined once in `src/lib/plans.ts` —
@@ -72,7 +72,9 @@ first and refunds if the work fails, and parallel requests can't overspend:
 ```ts
 import { withCredits } from "@/lib/credits";
 
-const image = await withCredits(session.user.id, 2, () => generateImage(prompt));
+const image = await withCredits(session.user.id, 2, () =>
+  generateImage(prompt)
+);
 ```
 
 Users manage their plan, credits and payment details at `/dashboard/billing`.
@@ -91,7 +93,11 @@ const key = createFileKey(file.name, "avatars", session.user.id);
 const { url } = await getUploadUrl(key, { contentType: file.type });
 
 // Browser: upload straight to the bucket, skipping your server's body limit
-await fetch(url, { method: "PUT", body: file, headers: { "Content-Type": file.type } });
+await fetch(url, {
+  method: "PUT",
+  body: file,
+  headers: { "Content-Type": file.type },
+});
 
 // Later: a temporary link to the private file
 const downloadUrl = await getDownloadUrl(key);
@@ -124,17 +130,17 @@ role and session APIs on `authClient.admin` that you can build on.
 
 ## Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm dev` | Development server (Turbopack) |
-| `pnpm build` / `pnpm start` | Production build and server |
-| `pnpm lint` / `pnpm format` | Ultracite (Biome) check and autofix |
-| `pnpm typecheck` | `tsc --noEmit` |
-| `pnpm test` | Credit and billing tests. Set `TEST_DATABASE_URL` to a migrated, disposable Postgres to include the database tests |
-| `pnpm db:migrate` | Create and apply a migration (dev) |
-| `pnpm db:migrate:prod` | Apply migrations (production) |
-| `pnpm db:seed` | Seed a demo user |
-| `pnpm stripe:listen` | Forward Stripe webhooks to the local app |
+| Command                     | Purpose                                                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`                  | Development server (Turbopack)                                                                                     |
+| `pnpm build` / `pnpm start` | Production build and server                                                                                        |
+| `pnpm lint` / `pnpm format` | Ultracite (Biome) check and autofix                                                                                |
+| `pnpm typecheck`            | `tsc --noEmit`                                                                                                     |
+| `pnpm test`                 | Credit and billing tests. Set `TEST_DATABASE_URL` to a migrated, disposable Postgres to include the database tests |
+| `pnpm db:migrate`           | Create and apply a migration (dev)                                                                                 |
+| `pnpm db:migrate:prod`      | Apply migrations (production)                                                                                      |
+| `pnpm db:seed`              | Seed a demo user                                                                                                   |
+| `pnpm stripe:listen`        | Forward Stripe webhooks to the local app                                                                           |
 
 CI runs lint, typecheck, tests and build on every push and pull request.
 

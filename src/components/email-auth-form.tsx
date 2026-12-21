@@ -106,7 +106,7 @@ export function EmailAuthForm({
     >
       {showEmailForm ? (
         <>
-          <h4 className="mb-2 text-center text-md">
+          <h4 className="text-md mb-2 text-center">
             What&apos;s Your Email Address?
           </h4>
           <div className="flex flex-col gap-2">
@@ -125,7 +125,7 @@ export function EmailAuthForm({
             />
           </div>
           <button
-            className="w-full cursor-pointer rounded-md bg-foreground px-4 py-2 font-medium text-background disabled:opacity-60"
+            className="bg-foreground text-background w-full cursor-pointer rounded-md px-4 py-2 font-medium disabled:opacity-60"
             disabled={loading}
             type="submit"
           >
@@ -155,7 +155,7 @@ export function EmailAuthForm({
             </InputOTPGroup>
           </InputOTP>
           <button
-            className="mt-2 w-3/4 cursor-pointer rounded-md bg-foreground px-4 py-2 font-medium text-background"
+            className="bg-foreground text-background mt-2 w-3/4 cursor-pointer rounded-md px-4 py-2 font-medium"
             disabled={otp.length === 0}
             type="submit"
           >
@@ -166,7 +166,7 @@ export function EmailAuthForm({
 
       {showEmailForm || showOtpInput ? null : (
         <div className="flex flex-col items-center justify-center gap-4 py-8">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <Loader2 className="text-primary h-8 w-8 animate-spin" />
           <p className="text-muted-foreground text-sm">Logging you in...</p>
         </div>
       )}

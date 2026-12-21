@@ -28,7 +28,7 @@ export function DocsMobileNav() {
           />
           <div className="fixed inset-y-0 left-0 w-72 overflow-y-auto bg-white p-6 dark:bg-neutral-900">
             <div className="mb-6 flex items-center justify-between">
-              <span className="font-semibold text-lg">Documentation</span>
+              <span className="text-lg font-semibold">Documentation</span>
               <button
                 className="rounded-md p-1 hover:bg-neutral-100 dark:hover:bg-neutral-800"
                 onClick={() => setMobileMenuOpen(false)}

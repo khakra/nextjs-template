@@ -16,7 +16,7 @@ export default function Header() {
             <span className="sr-only">
               {process.env.NEXT_PUBLIC_PROJECT_NAME}
             </span>
-            <Logo className="h-8 w-8 text-primary" />
+            <Logo className="text-primary h-8 w-8" />
           </Link>
         </div>
         <div className="hidden lg:flex lg:gap-x-12">

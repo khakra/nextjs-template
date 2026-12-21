@@ -318,7 +318,7 @@ export function getDownloadUrl(
       Bucket: getBucket(options.bucket),
       Key: key,
       ResponseContentDisposition: options.downloadName
-        ? `attachment; filename="${options.downloadName.replace(/"/g, "")}"`
+        ? `attachment; filename="${options.downloadName.replace(/"/gu, "")}"`
         : undefined,
     }),
     { expiresIn: options.expiresIn ?? DEFAULT_URL_EXPIRY_SECONDS }
