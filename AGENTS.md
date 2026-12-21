@@ -60,7 +60,7 @@ CI (`.github/workflows/ci.yml`) runs lint → typecheck → test → build on ev
 
 ### Stripe
 
-- `pnpm stripe:listen`: forward Stripe webhooks to the local auth webhook endpoint.
+- `pnpm stripe:listen`: forward Stripe webhooks to the local auth webhook endpoint. Uses `STRIPE_SECRET_KEY` from `.env.development`, and forwards only the events the app handles; when you handle a new one, add it to `--events` in `package.json`.
 
 ### Email
 

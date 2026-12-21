@@ -15,7 +15,7 @@
     "postinstall": "prisma generate",
     "lint": "ultracite check",
     "start": "next start",
-    "stripe:listen": "stripe listen --forward-to localhost:3000/api/auth/stripe/webhook",
+    "stripe:listen": "dotenv -e .env.development -- sh -c 'STRIPE_API_KEY=$STRIPE_SECRET_KEY stripe listen --events checkout.session.completed,customer.subscription.created,customer.subscription.updated,customer.subscription.deleted,invoice.paid --forward-to localhost:3000/api/auth/stripe/webhook'",
     "test": "tsx --test \"src/**/*.test.ts\"",
     "typecheck": "prisma generate && tsc --noEmit",
     "upgrade:deps": "tsx scripts/upgrade-deps.ts"
