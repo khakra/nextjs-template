@@ -6,9 +6,14 @@ import { emailHarmony } from "better-auth-harmony";
 import { render } from "react-email";
 import Stripe from "stripe";
 import VerifyOtp from "@/emails/verify-otp";
+import {
+  grantCreditsForInvoice,
+  grantPlanCredits,
+  setPlanAllowance,
+} from "@/lib/credit-grants";
 import { normalizeEmailForIdentity } from "@/lib/email-normalization";
 import { sendEmail } from "@/lib/mail";
-import { FREE_PLAN_CREDITS, getPlanCredits, PLANS } from "@/lib/plans";
+import { FREE_PLAN_CREDITS, PLANS } from "@/lib/plans";
 import prisma from "@/lib/prisma";
 
 if (process.env.STRIPE_SECRET_KEY && !process.env.STRIPE_WEBHOOK_SECRET) {
@@ -23,69 +28,6 @@ const PRICE_IDS: Record<string, string | undefined> = {
   expert: process.env.STRIPE_PRICE_ID_EXPERT,
 };
 
-// Credit policy
-// -------------
-// `credits` is the allowance for the current billing period and `usage` is what
-// has been consumed within it. An allowance is granted once per period, keyed on
-// the period start recorded in `creditsPeriodStart`.
-//
-// The keying matters: Stripe does not guarantee webhook ordering and retries
-// freely, and `customer.subscription.updated` fires for cancellations, restores,
-// card changes and metadata edits — none of which are payments. Granting on that
-// event let a user mint credits by toggling cancel/restore. Grants therefore hang
-// off `invoice.paid` (a real payment) and the initial checkout, and the write is
-// conditional so a replayed or out-of-order event lands on nothing.
-//
-// referenceId is the user id because customerType defaults to "user"; updateMany
-// keeps a webhook for a deleted user a no-op rather than an exception the plugin
-// would swallow.
-async function grantPlanCredits({
-  referenceId,
-  planName,
-  periodStart,
-}: {
-  referenceId: string;
-  planName: string | null | undefined;
-  periodStart: Date;
-}) {
-  const credits = getPlanCredits(planName);
-
-  if (credits === undefined) {
-    return;
-  }
-
-  // A no-op here means the period was already granted or the event is stale,
-  // which is the expected outcome for a Stripe retry rather than an error.
-  await prisma.user.updateMany({
-    where: {
-      id: referenceId,
-      OR: [
-        { creditsPeriodStart: null },
-        { creditsPeriodStart: { lt: periodStart } },
-      ],
-    },
-    data: { credits, usage: 0, creditsPeriodStart: periodStart },
-  });
-}
-
-// Plan changes take effect immediately but must not reset `usage`, otherwise
-// switching plans back and forth would refill the allowance for free.
-async function setPlanAllowance(
-  referenceId: string,
-  planName: string | null | undefined
-) {
-  const credits = getPlanCredits(planName);
-
-  if (credits === undefined) {
-    return;
-  }
-
-  await prisma.user.updateMany({
-    where: { id: referenceId },
-    data: { credits },
-  });
-}
-
 const stripeConfig = process.env.STRIPE_SECRET_KEY
   ? stripe({
       stripeClient: new Stripe(process.env.STRIPE_SECRET_KEY),
@@ -94,37 +36,9 @@ const stripeConfig = process.env.STRIPE_SECRET_KEY
       // Renewals are granted here rather than from onSubscriptionUpdate:
       // invoice.paid is the only event that means money actually moved.
       onEvent: async (event) => {
-        if (event.type !== "invoice.paid") {
-          return;
+        if (event.type === "invoice.paid") {
+          await grantCreditsForInvoice(event.data.object);
         }
-
-        const invoice = event.data.object;
-        const subscriptionRef =
-          invoice.parent?.subscription_details?.subscription;
-        const stripeSubscriptionId =
-          typeof subscriptionRef === "string"
-            ? subscriptionRef
-            : subscriptionRef?.id;
-
-        // One-off invoices have no subscription — nothing to renew.
-        if (!stripeSubscriptionId) {
-          return;
-        }
-
-        const subscription = await prisma.subscription.findUnique({
-          where: { stripeSubscriptionId },
-          select: { referenceId: true, plan: true },
-        });
-
-        if (!subscription) {
-          return;
-        }
-
-        await grantPlanCredits({
-          referenceId: subscription.referenceId,
-          planName: subscription.plan,
-          periodStart: new Date(invoice.period_start * 1000),
-        });
       },
       subscription: {
         enabled: true,

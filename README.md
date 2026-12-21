@@ -130,12 +130,13 @@ role and session APIs on `authClient.admin` that you can build on.
 | `pnpm build` / `pnpm start` | Production build and server |
 | `pnpm lint` / `pnpm format` | Ultracite (Biome) check and autofix |
 | `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm test` | Credit and billing tests. Set `TEST_DATABASE_URL` to a migrated, disposable Postgres to include the database tests |
 | `pnpm db:migrate` | Create and apply a migration (dev) |
 | `pnpm db:migrate:prod` | Apply migrations (production) |
 | `pnpm db:seed` | Seed a demo user |
 | `pnpm stripe:listen` | Forward Stripe webhooks to the local app |
 
-CI runs lint, typecheck and build on every push and pull request.
+CI runs lint, typecheck, tests and build on every push and pull request.
 
 ## Before you launch
 

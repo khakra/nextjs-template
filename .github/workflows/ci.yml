@@ -7,6 +7,22 @@ on:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    services:
+      # For `pnpm test` only. Mapped to 5433 so the dummy DATABASE_URL below
+      # still points at nothing during the build.
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     env:
       # Dummy values so `next build` succeeds without real infrastructure.
       # No page should reach the network at build time — if the build starts
@@ -35,6 +51,14 @@ jobs:
         run: pnpm lint
       - name: Typecheck
         run: pnpm typecheck
+      - name: Migrate test database
+        run: pnpm exec prisma migrate deploy
+        env:
+          DATABASE_URL: postgresql://test:test@localhost:5433/test
+      - name: Test
+        run: pnpm test
+        env:
+          TEST_DATABASE_URL: postgresql://test:test@localhost:5433/test
       - name: Build
         run: pnpm build
 

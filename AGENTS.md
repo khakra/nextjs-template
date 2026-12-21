@@ -34,11 +34,12 @@ loads it at session start. Add new guidance here, not there.
 - `pnpm build`: production build. Runs `prisma generate` first, and is the primary compile check.
 - `pnpm start`: run the production build locally.
 - `pnpm typecheck`: `tsc --noEmit` (also runs `prisma generate` first).
+- `pnpm test`: runs `src/**/*.test.ts` with Node's test runner through `tsx` (see "Testing Guidelines").
 - `pnpm auth:generate`: writes the Prisma schema BetterAuth expects to `/tmp/ba.prisma`, to diff against `prisma/schema.prisma` (see "Schema drift").
 - `pnpm lint`: Ultracite/Biome checks.
 - `pnpm format`: apply automatic formatting and safe fixes.
 
-CI (`.github/workflows/ci.yml`) runs lint → typecheck → build on every push to `main` and every pull request.
+CI (`.github/workflows/ci.yml`) runs lint → typecheck → test → build on every push to `main` and every pull request.
 
 ### Dependency upgrades
 
@@ -99,8 +100,10 @@ Client-side usage: import `authClient` from `@/lib/auth-client`.
 - **Config**: `src/lib/auth.ts` maps `PLANS` to BetterAuth plans and holds the price-ID lookup (server-only).
 - **Price IDs**: `STRIPE_PRICE_ID_STARTER` / `_PRO` / `_EXPERT` (use test-mode prices in `.env.development`).
 - **Checkout**: `src/components/subscribe-button.tsx` calls `authClient.subscription.upgrade({ plan })`; unauthenticated visitors are sent to `/login` first.
-- **Credit granting**: `credits` is the allowance for the current billing period, `usage` is what has been consumed in it, and `creditsPeriodStart` records the period the allowance was granted for.
-  - Grants happen on **checkout** (`onSubscriptionComplete`) and on **`invoice.paid`** (handled in the plugin's top-level `onEvent`) — the only two moments money actually moves.
+- **Credit granting** (`src/lib/credit-grants.ts`): `credits` is the allowance for the current billing period, `usage` is what has been consumed in it, and `creditsPeriodStart` records the period the allowance was granted for.
+  - Grants happen on **checkout** (`onSubscriptionComplete`) and on **`invoice.paid`** (handled in the plugin's top-level `onEvent`).
+  - Only `subscription_create` and `subscription_cycle` invoices grant. Mid-cycle invoices such as upgrades are payments too, but not for a new period.
+  - The period comes from the subscription line item's `period.start`, never `invoice.period_start`, which is not the service period.
   - The grant is a conditional write: it only lands when the incoming `periodStart` is newer than `creditsPeriodStart`, so Stripe retries and out-of-order deliveries are no-ops.
   - `onSubscriptionUpdate` deliberately does **not** grant. It fires for cancellations, restores, card changes and metadata edits, so granting there let a user mint credits by toggling cancel/restore. It only re-points the allowance at the current plan after an upgrade or downgrade, leaving `usage` intact.
   - `onSubscriptionDeleted` returns the user to `FREE_PLAN_CREDITS`, but only once no other active or trialing subscription remains.
@@ -178,8 +181,10 @@ See `.env.sample` for the complete list. Key variables:
 
 ## Testing Guidelines
 
-- No automated test suite is configured yet.
-- Required pre-PR checks: `pnpm lint`, `pnpm typecheck`, and `pnpm build`.
+- `pnpm test` covers credit granting and spending. It uses `node:test`; there is no other test framework.
+- Database tests need `TEST_DATABASE_URL`, pointing at a disposable Postgres migrated with `DATABASE_URL=<same url> pnpm exec prisma migrate deploy`. They are skipped when it is unset, and never use `DATABASE_URL`.
+- For database tests, use the helpers in `src/lib/test-database.ts` and import app code dynamically after it.
+- Required pre-PR checks: `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build`.
 - For auth, billing, or DB changes, include manual test steps and outcomes in the PR. Billing changes should be exercised against `pnpm stripe:listen` with a test-mode checkout.
 - If adding tests, prefer `*.test.ts`/`*.test.tsx` near the feature or in a local `__tests__` folder.
 

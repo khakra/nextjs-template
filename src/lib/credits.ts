@@ -1,6 +1,6 @@
 import prisma from "@/lib/prisma";
 
-// Spending side of the credit system. Granting lives in src/lib/auth.ts:
+// Spending side of the credit system. Granting lives in src/lib/credit-grants.ts:
 // `credits` is the allowance for the current billing period and `usage` is
 // what has been spent in it, so remaining = credits - usage.
 
