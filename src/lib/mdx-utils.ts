@@ -41,19 +41,20 @@ export function slugify(str: string) {
     .toString()
     .toLowerCase()
     .trim()
-    .replace(/\s+/g, "-")
-    .replace(/&/g, "-and-")
-    .replace(/[^\w-]+/g, "")
-    .replace(/--+/g, "-");
+    .replace(/\s+/gu, "-")
+    .replace(/&/gu, "-and-")
+    .replace(/[^\w-]+/gu, "")
+    .replace(/--+/gu, "-");
 }
 
 export function extractHeadings(content: string): Heading[] {
-  const headingRegex = /^(#{2,3})\s+(.+)$/gm;
+  const headingRegex = /^(?<hashes>#{2,3})\s+(?<title>.+)$/gmu;
   const headings: Heading[] = [];
 
   for (const match of content.matchAll(headingRegex)) {
-    const level = match[1].length;
-    const text = match[2].trim();
+    const { hashes = "", title = "" } = match.groups ?? {};
+    const level = hashes.length;
+    const text = title.trim();
     headings.push({
       level,
       text,

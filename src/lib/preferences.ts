@@ -7,7 +7,7 @@
 
 export const PREFERENCES_COOKIE_NAME = "app_pref";
 const PREFERENCES_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
-const PREFERENCES_COOKIE_PATTERN = /(?:^|;\s*)app_pref=([^;]+)/;
+const PREFERENCES_COOKIE_PATTERN = /(?:^|;\s*)app_pref=(?<value>[^;]+)/u;
 
 export type LastAuthMethod = "google" | "email";
 
@@ -47,7 +47,7 @@ function readRawCookie(): string | null {
     return null;
   }
   const match = document.cookie.match(PREFERENCES_COOKIE_PATTERN);
-  return match ? match[1] : null;
+  return match?.groups?.value ?? null;
 }
 
 function writePreferences(preferences: Preferences): void {

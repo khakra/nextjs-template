@@ -18,8 +18,8 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 const DEFAULT_URL_EXPIRY_SECONDS = 60 * 10;
 const MAX_DELETE_BATCH = 1000;
-const TRAILING_SLASHES = /\/+$/;
-const UNSAFE_FILENAME_CHARS = /[^a-zA-Z0-9._-]+/g;
+const TRAILING_SLASHES = /\/+$/u;
+const UNSAFE_FILENAME_CHARS = /[^a-zA-Z0-9._-]+/gu;
 
 let client: S3Client | undefined;
 

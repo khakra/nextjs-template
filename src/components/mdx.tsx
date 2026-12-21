@@ -101,44 +101,42 @@ function YouTubeEmbed({
       frameBorder="0"
       loading="lazy"
       referrerPolicy="strict-origin-when-cross-origin"
+      // What the YouTube player needs: its own scripts and storage, casting,
+      // and "Watch on YouTube" opening as a normal, unsandboxed tab.
+      sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
       src={`https://www.youtube.com/embed/${videoId}`}
       title={title}
     />
   );
 }
 
-function createHeading(level: number) {
-  const Heading = ({
-    children,
-    ...props
-  }: React.HTMLAttributes<HTMLHeadingElement>) => {
-    const slug = slugify(String(children ?? ""));
-    return React.createElement(
-      `h${level}`,
-      { id: slug, ...props },
-      [
-        React.createElement("a", {
-          href: `#${slug}`,
-          key: `link-${slug}`,
-          className: "anchor",
-        }),
-      ],
-      children
-    );
-  };
-
-  Heading.displayName = `Heading${level}`;
-
-  return Heading;
+function Heading({
+  children,
+  level,
+  ...props
+}: React.HTMLAttributes<HTMLHeadingElement> & { level: number }) {
+  const slug = slugify(String(children ?? ""));
+  return React.createElement(
+    `h${level}`,
+    { id: slug, ...props },
+    [
+      React.createElement("a", {
+        href: `#${slug}`,
+        key: `link-${slug}`,
+        className: "anchor",
+      }),
+    ],
+    children
+  );
 }
 
 const components: MDXRemoteProps["components"] = {
-  h1: createHeading(1),
-  h2: createHeading(2),
-  h3: createHeading(3),
-  h4: createHeading(4),
-  h5: createHeading(5),
-  h6: createHeading(6),
+  h1: (props) => <Heading level={1} {...props} />,
+  h2: (props) => <Heading level={2} {...props} />,
+  h3: (props) => <Heading level={3} {...props} />,
+  h4: (props) => <Heading level={4} {...props} />,
+  h5: (props) => <Heading level={5} {...props} />,
+  h6: (props) => <Heading level={6} {...props} />,
   Image: RoundedImage,
   img: MarkdownImage,
   a: CustomLink,

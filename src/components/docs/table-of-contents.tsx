@@ -20,7 +20,7 @@ export function TableOfContents({ headings }: { headings: Heading[] }) {
     );
 
     for (const heading of headings) {
-      const element = document.getElementById(heading.slug);
+      const element = document.querySelector(`[id="${heading.slug}"]`);
       if (element) {
         observer.observe(element);
       }
