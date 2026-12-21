@@ -184,12 +184,13 @@ See `.env.sample` for the complete list. Key variables:
 - `pnpm test` covers credit granting and spending. It uses `node:test`; there is no other test framework.
 - Database tests need `TEST_DATABASE_URL`, pointing at a disposable Postgres migrated with `DATABASE_URL=<same url> pnpm exec prisma migrate deploy`. They are skipped when it is unset, and never use `DATABASE_URL`.
 - For database tests, use the helpers in `src/lib/test-database.ts` and import app code dynamically after it.
-- Required pre-PR checks: `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build`.
-- For auth, billing, or DB changes, include manual test steps and outcomes in the PR. Billing changes should be exercised against `pnpm stripe:listen` with a test-mode checkout.
+- Required checks before pushing to `main` or opening a PR: `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build`.
+- For auth, billing, or DB changes, include manual test steps and outcomes in the commit message or PR. Billing changes should be exercised against `pnpm stripe:listen` with a test-mode checkout.
 - If adding tests, prefer `*.test.ts`/`*.test.tsx` near the feature or in a local `__tests__` folder.
 
 ## Commit & Pull Request Guidelines
 
+- Commit directly to `main` and push it. Don't create feature branches or pull requests unless asked.
 - Keep commits focused and written in imperative style (for example, `fix redirect after login issue`).
 - For new features, follow `feat: summary of the feature` pattern.
 - For dependency updates, follow `Bump <package> from <old> to <new>` when applicable.
