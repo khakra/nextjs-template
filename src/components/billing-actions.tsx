@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 
 const RETURN_URL = "/dashboard/billing";
+const GENERIC_ERROR = "Something went wrong. Please try again.";
 
 // Each action either redirects to Stripe (the auth client follows the
 // returned URL) or, for resume, updates in place and reloads.
@@ -13,13 +14,19 @@ function useAction(action: () => Promise<{ error: unknown }>) {
   const [pending, setPending] = useState(false);
   const run = async () => {
     setPending(true);
-    const { error } = await action();
-    if (error) {
-      const message =
-        error && typeof error === "object" && "message" in error
-          ? String(error.message)
-          : "Something went wrong. Please try again.";
-      toast.error(message);
+    try {
+      const { error } = await action();
+      if (error) {
+        const message =
+          typeof error === "object" && "message" in error
+            ? String(error.message)
+            : GENERIC_ERROR;
+        toast.error(message);
+        setPending(false);
+      }
+    } catch {
+      // The auth client throws when the request never reaches the server
+      toast.error(GENERIC_ERROR);
       setPending(false);
     }
   };

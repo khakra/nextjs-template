@@ -3,14 +3,14 @@
 import { ArrowLongLeftIcon } from "@heroicons/react/20/solid";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { EmailAuthForm } from "@/components/email-auth-form";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { authClient } from "@/lib/auth-client";
-import type { LastAuthMethod } from "@/lib/preferences";
-import { getPreferences, setPreference } from "@/lib/preferences";
+import type { LastAuthMethod, Preferences } from "@/lib/preferences";
+import { setPreference } from "@/lib/preferences";
 
 function LastUsedBadge() {
   return (
@@ -24,22 +24,22 @@ function LastUsedBadge() {
 }
 
 interface SocialOrEmailAuthProps {
+  initialPreferences: Preferences;
   pageType: "register" | "login";
 }
 
-export function SocialOrEmailAuth({ pageType }: SocialOrEmailAuthProps) {
-  const [acceptedTerms, setAcceptedTerms] = useState(false);
-  const [lastAuthMethod, setLastAuthMethod] = useState<LastAuthMethod | null>(
-    null
+export function SocialOrEmailAuth({
+  initialPreferences,
+  pageType,
+}: SocialOrEmailAuthProps) {
+  const [acceptedTerms, setAcceptedTerms] = useState(
+    initialPreferences.termsAgreed
+  );
+  const [lastAuthMethod, setLastAuthMethod] = useState(
+    initialPreferences.lastAuthMethod
   );
   const [showEmailForm, setShowEmailForm] = useState(false);
   const isRegister = pageType === "register";
-
-  useEffect(() => {
-    const preferences = getPreferences();
-    setAcceptedTerms(preferences.termsAgreed);
-    setLastAuthMethod(preferences.lastAuthMethod);
-  }, []);
 
   const handleTermsAgreementChange = (checked: boolean) => {
     setAcceptedTerms(checked);

@@ -1,6 +1,6 @@
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { Loader2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { Input } from "@/components/ui/input";
@@ -12,24 +12,20 @@ import {
 import { authClient } from "@/lib/auth-client";
 
 const emailSchema = z.object({
-  email: z.string().email(),
+  email: z.email(),
 });
 
 export function EmailAuthForm({
   acceptedTerms,
-  defaultEmail = "",
   onAuthenticated,
 }: {
   acceptedTerms: boolean;
-  defaultEmail?: string;
   onAuthenticated?: () => void;
 }) {
-  const [email, setEmail] = useState(defaultEmail);
+  const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showEmailForm, setShowEmailForm] = useState(true);
-  const [showOtpInput, setShowOtpInput] = useState(false);
+  const [step, setStep] = useState<"email" | "otp" | "done">("email");
   const [otp, setOtp] = useState("");
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,8 +51,7 @@ export function EmailAuthForm({
         }
       } else {
         toast.success("Verification code sent! Please check your inbox.");
-        setShowEmailForm(false);
-        setShowOtpInput(true);
+        setStep("otp");
       }
     } catch (err) {
       if (err instanceof z.ZodError) {
@@ -77,34 +72,34 @@ export function EmailAuthForm({
       );
       return;
     }
-    const { error } = await authClient.signIn.emailOtp({
-      email,
-      otp,
-    });
-    if (error) {
-      toast.error("Failed to verify OTP! Try with a different email.");
-    } else {
+    setLoading(true);
+    try {
+      const { error } = await authClient.signIn.emailOtp({
+        email,
+        otp,
+      });
+      if (error) {
+        toast.error("Failed to verify OTP! Try with a different email.");
+        return;
+      }
       toast.success("Login Code Verified!");
       onAuthenticated?.();
-      setShowEmailForm(false);
-      setShowOtpInput(false);
-      setIsAuthenticated(true);
+      setStep("done");
+      // Use full page navigation to ensure session cookie is sent
+      window.location.assign("/dashboard");
+    } catch {
+      toast.error("An unexpected error occurred.");
+    } finally {
+      setLoading(false);
     }
   };
-
-  useEffect(() => {
-    if (isAuthenticated) {
-      // Use full page navigation to ensure session cookie is sent
-      window.location.href = "/dashboard";
-    }
-  }, [isAuthenticated]);
 
   return (
     <form
       className="flex flex-col gap-4 px-4 sm:px-16"
-      onSubmit={showOtpInput ? handleOtpSubmit : handleEmailSubmit}
+      onSubmit={step === "otp" ? handleOtpSubmit : handleEmailSubmit}
     >
-      {showEmailForm ? (
+      {step === "email" ? (
         <>
           <h4 className="text-md mb-2 text-center">
             What&apos;s Your Email Address?
@@ -114,7 +109,7 @@ export function EmailAuthForm({
               autoComplete="email"
               autoFocus
               className="text-md outline-none focus-visible:ring-0 md:text-sm"
-              disabled={loading || showOtpInput}
+              disabled={loading}
               id="email"
               name="email"
               onChange={(e) => setEmail(e.target.value)}
@@ -133,7 +128,7 @@ export function EmailAuthForm({
           </button>
         </>
       ) : null}
-      {showOtpInput ? (
+      {step === "otp" ? (
         <div className="mt-4 flex flex-col items-center gap-2">
           <div className="mb-2 text-center font-normal">
             We&apos;ve sent you a temporary login code. <br />
@@ -155,8 +150,8 @@ export function EmailAuthForm({
             </InputOTPGroup>
           </InputOTP>
           <button
-            className="bg-foreground text-background mt-2 w-3/4 cursor-pointer rounded-md px-4 py-2 font-medium"
-            disabled={otp.length === 0}
+            className="bg-foreground text-background mt-2 w-3/4 cursor-pointer rounded-md px-4 py-2 font-medium disabled:opacity-60"
+            disabled={loading || otp.length === 0}
             type="submit"
           >
             {loading ? "Verifying..." : "Verify Login Code"}
@@ -164,12 +159,12 @@ export function EmailAuthForm({
         </div>
       ) : null}
 
-      {showEmailForm || showOtpInput ? null : (
+      {step === "done" ? (
         <div className="flex flex-col items-center justify-center gap-4 py-8">
           <Loader2 className="text-primary h-8 w-8 animate-spin" />
           <p className="text-muted-foreground text-sm">Logging you in...</p>
         </div>
-      )}
+      ) : null}
     </form>
   );
 }

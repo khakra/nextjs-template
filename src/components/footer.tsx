@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ModeToggle } from "@/components/dark-mode-toggle";
 import { Logo } from "@/components/logo";
 
@@ -43,12 +44,12 @@ export default function Footer() {
                 <ul className="mt-6 space-y-4">
                   {navigation.solutions.map((item) => (
                     <li key={item.name}>
-                      <a
+                      <Link
                         className="text-muted-foreground hover:text-primary text-sm/6"
                         href={item.href}
                       >
                         {item.name}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -58,12 +59,12 @@ export default function Footer() {
                 <ul className="mt-6 space-y-4">
                   {navigation.support.map((item) => (
                     <li key={item.name}>
-                      <a
+                      <Link
                         className="text-muted-foreground hover:text-primary text-sm/6"
                         href={item.href}
                       >
                         {item.name}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -75,12 +76,12 @@ export default function Footer() {
                 <ul className="mt-6 space-y-4">
                   {navigation.company.map((item) => (
                     <li key={item.name}>
-                      <a
+                      <Link
                         className="text-muted-foreground hover:text-primary text-sm/6"
                         href={item.href}
                       >
                         {item.name}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -90,12 +91,12 @@ export default function Footer() {
                 <ul className="mt-6 space-y-4">
                   {navigation.legal.map((item) => (
                     <li key={item.name}>
-                      <a
+                      <Link
                         className="text-muted-foreground hover:text-primary text-sm/6"
                         href={item.href}
                       >
                         {item.name}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

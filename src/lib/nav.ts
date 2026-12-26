@@ -13,13 +13,13 @@ export const navMenuItems: NavMenuItem[] = [
   {
     id: "features",
     label: "Features",
-    href: "#features",
+    href: "/#features",
     description: "View product features",
   },
   {
     id: "pricing",
     label: "Pricing",
-    href: "#pricing",
+    href: "/#pricing",
     description: "See pricing plans",
   },
   {

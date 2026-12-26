@@ -14,7 +14,8 @@ export default async function DashboardLayout({
 }) {
   const session = await requireSession();
   const cookieStore = await cookies();
-  const defaultOpen = cookieStore.get("sidebar_state")?.value === "true";
+  // Open unless the user collapsed it; there is no cookie on a first visit
+  const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false";
 
   return (
     <SidebarProvider

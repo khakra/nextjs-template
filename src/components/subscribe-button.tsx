@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
+const CHECKOUT_ERROR = "Could not start checkout. Please try again.";
+
 interface SubscribeButtonProps {
   className: string;
   plan: string;
@@ -29,17 +31,21 @@ export function SubscribeButton({
     setError(null);
     setIsRedirecting(true);
 
-    const result = await authClient.subscription.upgrade({
-      plan,
-      successUrl: "/dashboard",
-      cancelUrl: "/#pricing",
-    });
+    try {
+      const result = await authClient.subscription.upgrade({
+        plan,
+        successUrl: "/dashboard",
+        cancelUrl: "/#pricing",
+      });
 
-    // On success the browser is redirected to Stripe, so this only runs on failure.
-    if (result.error) {
-      setError(
-        result.error.message ?? "Could not start checkout. Please try again."
-      );
+      // On success the browser is redirected to Stripe, so this only runs on failure.
+      if (result.error) {
+        setError(result.error.message ?? CHECKOUT_ERROR);
+        setIsRedirecting(false);
+      }
+    } catch {
+      // The auth client throws when the request never reaches the server
+      setError(CHECKOUT_ERROR);
       setIsRedirecting(false);
     }
   };

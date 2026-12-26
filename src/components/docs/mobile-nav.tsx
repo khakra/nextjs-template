@@ -38,7 +38,8 @@ export function DocsMobileNav() {
                 <span className="sr-only">Close navigation</span>
               </button>
             </div>
-            <DocsSidebar />
+            {/* The docs layout persists across pages, so close it explicitly */}
+            <DocsSidebar onNavigate={() => setMobileMenuOpen(false)} />
           </div>
         </div>
       ) : null}

@@ -29,12 +29,16 @@ export function HeaderMobileMenu() {
         <div className="fixed inset-0 z-50" />
         <DialogPanel className="bg-background fixed inset-y-0 right-0 z-50 w-full overflow-y-auto p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
           <div className="flex items-center gap-x-6">
-            <a className="-m-1.5 p-1.5" href="/">
+            <Link
+              className="-m-1.5 p-1.5"
+              href="/"
+              onClick={() => setMobileMenuOpen(false)}
+            >
               <span className="sr-only">
                 {process.env.NEXT_PUBLIC_PROJECT_NAME}
               </span>
               <Logo className="text-primary h-8 w-8" />
-            </a>
+            </Link>
             <Button asChild className="ml-auto" variant="brutalist">
               <Link href="/register">Sign up</Link>
             </Button>

@@ -8,7 +8,7 @@ import {
   IconUserCircle,
 } from "@tabler/icons-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -30,7 +30,21 @@ import { authClient } from "@/lib/auth-client";
 
 export function NavUser({ user }: { user: User }) {
   const { isMobile } = useSidebar();
-  const router = useRouter();
+
+  async function signOut() {
+    try {
+      const { error } = await authClient.signOut();
+      if (error) {
+        toast.error("Failed to log out");
+        return;
+      }
+      // Full navigation so no cached dashboard page outlives the session
+      window.location.assign("/login");
+    } catch {
+      toast.error("Failed to log out");
+    }
+  }
+
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -95,17 +109,7 @@ export function NavUser({ user }: { user: User }) {
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem
-              onClick={async () => {
-                await authClient.signOut({
-                  fetchOptions: {
-                    onSuccess: () => {
-                      router.push("/login");
-                    },
-                  },
-                });
-              }}
-            >
+            <DropdownMenuItem onClick={signOut}>
               <IconLogout />
               Log out
             </DropdownMenuItem>

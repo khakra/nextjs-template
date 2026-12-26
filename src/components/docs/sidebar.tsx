@@ -9,9 +9,11 @@ import { cn } from "@/lib/utils";
 function NavSectionComponent({
   section,
   currentSlug,
+  onNavigate,
 }: {
   section: NavSection;
   currentSlug: string;
+  onNavigate?: () => void;
 }) {
   if (!section.title) {
     return (
@@ -26,6 +28,7 @@ function NavSectionComponent({
                   : "text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800/50 dark:hover:text-neutral-100"
               )}
               href={`/docs/${item.slug}`}
+              onClick={onNavigate}
             >
               {item.title}
             </Link>
@@ -40,6 +43,7 @@ function NavSectionComponent({
       <Link
         className="block py-2 text-sm font-semibold text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
         href={`/docs/${section.title.toLowerCase()}`}
+        onClick={onNavigate}
       >
         {section.title}
       </Link>
@@ -54,6 +58,7 @@ function NavSectionComponent({
                   : "text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800/50 dark:hover:text-neutral-100"
               )}
               href={`/docs/${item.slug}`}
+              onClick={onNavigate}
             >
               {item.title}
             </Link>
@@ -64,7 +69,7 @@ function NavSectionComponent({
   );
 }
 
-export function DocsSidebar() {
+export function DocsSidebar({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const currentSlug = pathname.replace("/docs/", "") || "overview";
 
@@ -74,6 +79,7 @@ export function DocsSidebar() {
         <NavSectionComponent
           currentSlug={currentSlug}
           key={section.title ?? "docs"}
+          onNavigate={onNavigate}
           section={section}
         />
       ))}

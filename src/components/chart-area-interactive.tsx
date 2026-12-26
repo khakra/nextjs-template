@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
 import {
   Card,
@@ -138,13 +138,9 @@ const chartConfig = {
 
 export function ChartAreaInteractive() {
   const isMobile = useIsMobile();
-  const [timeRange, setTimeRange] = useState("90d");
-
-  useEffect(() => {
-    if (isMobile) {
-      setTimeRange("7d");
-    }
-  }, [isMobile]);
+  // Empty until the user picks a range, so the default can follow the viewport
+  const [selectedRange, setSelectedRange] = useState("");
+  const timeRange = selectedRange || (isMobile ? "7d" : "90d");
 
   const filteredData = chartData.filter((item) => {
     const date = new Date(item.date);
@@ -156,7 +152,7 @@ export function ChartAreaInteractive() {
       daysToSubtract = 7;
     }
     const startDate = new Date(referenceDate);
-    startDate.setDate(startDate.getDate() - daysToSubtract);
+    startDate.setUTCDate(startDate.getUTCDate() - daysToSubtract);
     return date >= startDate;
   });
 
@@ -173,7 +169,7 @@ export function ChartAreaInteractive() {
         <CardAction>
           <ToggleGroup
             className="hidden *:data-[slot=toggle-group-item]:!px-4 @[767px]/card:flex"
-            onValueChange={setTimeRange}
+            onValueChange={setSelectedRange}
             type="single"
             value={timeRange}
             variant="outline"
@@ -182,7 +178,7 @@ export function ChartAreaInteractive() {
             <ToggleGroupItem value="30d">Last 30 days</ToggleGroupItem>
             <ToggleGroupItem value="7d">Last 7 days</ToggleGroupItem>
           </ToggleGroup>
-          <Select onValueChange={setTimeRange} value={timeRange}>
+          <Select onValueChange={setSelectedRange} value={timeRange}>
             <SelectTrigger
               aria-label="Select a value"
               className="flex w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden"
@@ -246,6 +242,8 @@ export function ChartAreaInteractive() {
                 return date.toLocaleDateString("en-US", {
                   month: "short",
                   day: "numeric",
+                  // Date-only strings parse as UTC
+                  timeZone: "UTC",
                 });
               }}
               tickLine={false}
@@ -259,6 +257,7 @@ export function ChartAreaInteractive() {
                     new Date(String(value)).toLocaleDateString("en-US", {
                       month: "short",
                       day: "numeric",
+                      timeZone: "UTC",
                     })
                   }
                 />
