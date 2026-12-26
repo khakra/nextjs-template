@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 
 export default function ErrorBoundary({
   error,
-  reset,
+  retry,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }) {
   useEffect(() => {
     console.error(error);
@@ -29,7 +29,7 @@ export default function ErrorBoundary({
         </p>
       ) : null}
       <div className="flex gap-3">
-        <Button onClick={reset} type="button">
+        <Button onClick={retry} type="button">
           Try again
         </Button>
         <Button asChild variant="outline">

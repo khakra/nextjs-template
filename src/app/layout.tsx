@@ -3,7 +3,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
-import { baseUrl } from "./sitemap";
+import { baseUrl } from "@/lib/base-url";
 
 const projectName = process.env.NEXT_PUBLIC_PROJECT_NAME || "";
 const metaDescription = process.env.NEXT_PUBLIC_META_DESCRIPTION || "";

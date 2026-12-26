@@ -7,8 +7,8 @@ import {
   getBlogPosts,
   getRelatedBlogPosts,
 } from "@/app/blog/utils";
-import { baseUrl } from "@/app/sitemap";
 import { CustomMDX } from "@/components/mdx";
+import { baseUrl } from "@/lib/base-url";
 
 // Unknown slugs 404 statically instead of triggering dynamic rendering
 export const dynamicParams = false;
@@ -164,7 +164,10 @@ export default async function Blog({
     <div className="mx-auto max-w-7xl px-6 py-16 sm:py-24 lg:px-8 lg:py-32">
       <script
         // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built entirely from trusted repo content
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{
+          // A literal "</script>" in a title would otherwise end the tag
+          __html: JSON.stringify(structuredData).replace(/</gu, "\\u003c"),
+        }}
         type="application/ld+json"
       />
       <nav
@@ -201,7 +204,7 @@ export default async function Blog({
           className="border-border mb-10 max-h-[28rem] w-full max-w-4xl rounded-lg border object-cover"
           height={900}
           // LCP element on any post with a hero image — don't lazy-load it.
-          priority
+          preload
           sizes="(max-width: 1024px) 100vw, 1024px"
           src={post.metadata.image.src}
           width={1600}

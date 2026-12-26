@@ -4,10 +4,10 @@
 // html/body since the layout is replaced
 export default function GlobalError({
   error,
-  reset,
+  retry,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }) {
   return (
     <html lang="en">
@@ -32,7 +32,7 @@ export default function GlobalError({
           </p>
         ) : null}
         <button
-          onClick={reset}
+          onClick={retry}
           style={{
             padding: "0.5rem 1rem",
             border: "1px solid currentColor",

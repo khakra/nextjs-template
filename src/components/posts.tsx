@@ -19,7 +19,7 @@ export function BlogPosts() {
             {post.metadata.description}
           </p>
           <p className="mt-3 text-sm text-neutral-500 tabular-nums dark:text-neutral-400">
-            {formatDate(post.metadata.publishedAt, false)}
+            {formatDate(post.metadata.publishedAt)}
           </p>
         </Link>
       ))}

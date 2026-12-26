@@ -50,8 +50,9 @@ export function slugify(str: string) {
 export function extractHeadings(content: string): Heading[] {
   const headingRegex = /^(?<hashes>#{2,3})\s+(?<title>.+)$/gmu;
   const headings: Heading[] = [];
+  const prose = content.replace(/^```[\s\S]*?^```/gmu, "");
 
-  for (const match of content.matchAll(headingRegex)) {
+  for (const match of prose.matchAll(headingRegex)) {
     const { hashes = "", title = "" } = match.groups ?? {};
     const level = hashes.length;
     const text = title.trim();

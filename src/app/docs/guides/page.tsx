@@ -4,6 +4,9 @@ import { docsNavigation } from "@/app/docs/config";
 
 export const metadata: Metadata = {
   title: "Guides",
+  alternates: {
+    canonical: "/docs/guides",
+  },
   description: `Step-by-step ${process.env.NEXT_PUBLIC_PROJECT_NAME} guides for common workflows.`,
 };
 

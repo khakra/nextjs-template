@@ -1,5 +1,5 @@
 import { getSortedBlogPosts } from "@/app/blog/utils";
-import { baseUrl } from "@/app/sitemap";
+import { baseUrl } from "@/lib/base-url";
 
 // Posts are read from disk at build time, so the feed never changes between
 // deploys — serve it statically instead of re-reading every post per request.

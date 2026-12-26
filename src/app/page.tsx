@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import CTA from "@/components/cta";
 import Feature from "@/components/feature";
 import Footer from "@/components/footer";
@@ -5,6 +6,12 @@ import Header from "@/components/header";
 import Hero from "@/components/hero";
 import Pricing from "@/components/pricing";
 import Stats from "@/components/stats";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Page() {
   return (

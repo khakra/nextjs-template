@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Form from "next/form";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { ImpersonateButton } from "@/components/impersonate-button";
@@ -51,7 +52,10 @@ export default async function AdminPage({
 
   const params = await searchParams;
   const q = firstParam(params.q)?.trim() ?? "";
-  const page = Math.max(1, Number(firstParam(params.page)) || 1);
+  const page = Math.max(
+    1,
+    Number.parseInt(firstParam(params.page) ?? "", 10) || 1
+  );
 
   const result = await auth.api.listUsers({
     headers: await headers(),
@@ -84,7 +88,7 @@ export default async function AdminPage({
             {q ? ` matching “${q}”` : ""}
           </p>
         </div>
-        <form action="/dashboard/admin" className="flex gap-2">
+        <Form action="/dashboard/admin" className="flex gap-2">
           <Input
             aria-label="Search users"
             className="w-full sm:w-72"
@@ -95,7 +99,7 @@ export default async function AdminPage({
           <Button type="submit" variant="outline">
             Search
           </Button>
-        </form>
+        </Form>
       </div>
 
       <div className="overflow-hidden rounded-lg border">

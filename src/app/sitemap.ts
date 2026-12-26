@@ -1,8 +1,7 @@
+import type { MetadataRoute } from "next";
 import { getSortedBlogPosts } from "@/app/blog/utils";
 import { getAllDocSlugs } from "@/app/docs/config";
-
-export const baseUrl =
-  process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+import { baseUrl } from "@/lib/base-url";
 
 function routePriority(route: string) {
   if (route === "") {
@@ -25,7 +24,7 @@ function routePriority(route: string) {
 // teaches crawlers to ignore the signal. Bump this when the pages actually change.
 const STATIC_PAGES_LAST_MODIFIED = "2026-08-21";
 
-export default function sitemap() {
+export default function sitemap(): MetadataRoute.Sitemap {
   const blogs = getSortedBlogPosts().map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: post.metadata.updatedAt || post.metadata.publishedAt,
